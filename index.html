@@ -130,8 +130,73 @@
 							<section><h3>Event Pins</h3><p>Time‑bound pins for pop‑ups, fundraisers, meetups, and performances.</p></section>
 							<section><h3>Venue Profiles</h3><p>Verified profiles venues can claim and brand as their own.</p></section>
 							<section><h3>Featured Pins</h3><p>Promoted spots that stand out without overriding what the crowd says.</p></section>
-							<section><h3>Insights for Partners</h3><p>Anonymous trends that show venues and organizers when they're at their best.</p></section>
+							<section><h3>Live Vibe Dashboard</h3><p>Venues and hosts watch their vibe ratings update live during an event, so they can adjust on the fly, and see trends afterward.</p></section>
 							<section><h3>Privacy First</h3><p>No passive tracking and no personal location history. Anything location‑based is opt‑in.</p></section>
+						</div>
+
+						<h3 style="margin-top: 3rem;">Who Fire Is For</h3>
+						<p>Fire works for everyone who makes a night out happen. Pick a group to see what Fire offers them.</p>
+						<ul class="actions" style="flex-wrap:wrap;">
+							<li><a href="#" class="button small user-tab primary" data-tab="explorers">Explorers</a></li>
+							<li><a href="#" class="button small user-tab" data-tab="venues">Venues</a></li>
+							<li><a href="#" class="button small user-tab" data-tab="hosts">Event Hosts & Social Groups</a></li>
+							<li><a href="#" class="button small user-tab" data-tab="community">Nonprofits & Community</a></li>
+						</ul>
+						<div class="user-panel" id="tab-explorers">
+							<p><strong>Explorers:</strong> People deciding where to go right now.</p>
+							<div class="table-wrapper">
+								<table>
+									<thead><tr><th>Feature</th><th>What it does</th></tr></thead>
+									<tbody>
+										<tr><td><strong>Live city map</strong></td><td>See which spots are busy and lively at a glance.</td></tr>
+										<tr><td><strong>Spark vibe voting</strong></td><td>Rate the vibe of where you are in a few seconds.</td></tr>
+										<tr><td><strong>Event discovery</strong></td><td>Find pop‑ups, meetups, and community events alongside nightlife.</td></tr>
+										<tr><td><strong>Privacy first</strong></td><td>No tracking and no location history. Location features are opt‑in.</td></tr>
+									</tbody>
+								</table>
+							</div>
+						</div>
+						<div class="user-panel" id="tab-venues" style="display:none;">
+							<p><strong>Venues:</strong> Bars, clubs, restaurants, and other places people go.</p>
+							<div class="table-wrapper">
+								<table>
+									<thead><tr><th>Feature</th><th>What it does</th></tr></thead>
+									<tbody>
+										<tr><td><strong>Verified venue profile</strong></td><td>Claim your spot on the map and make it your own.</td></tr>
+										<tr><td><strong>Live Vibe Dashboard</strong></td><td>Watch your vibe ratings live and adjust on the fly.</td></tr>
+										<tr><td><strong>Featured pins</strong></td><td>Stand out at key times without overriding what the crowd says.</td></tr>
+										<tr><td><strong>Venue insights</strong></td><td>See your peak times and how your vibe trends over time.</td></tr>
+									</tbody>
+								</table>
+							</div>
+						</div>
+						<div class="user-panel" id="tab-hosts" style="display:none;">
+							<p><strong>Event Hosts & Social Groups:</strong> Promoters, clubs, and groups that put on events.</p>
+							<div class="table-wrapper">
+								<table>
+									<thead><tr><th>Feature</th><th>What it does</th></tr></thead>
+									<tbody>
+										<tr><td><strong>Free group profile</strong></td><td>A home on the map for your group or brand.</td></tr>
+										<tr><td><strong>Event pins</strong></td><td>Drop time‑bound pins for your events and pop‑ups.</td></tr>
+										<tr><td><strong>Live Vibe Dashboard</strong></td><td>Follow how your event is landing while it's happening.</td></tr>
+										<tr><td><strong>Event reach</strong></td><td>See how many people found and rated your event.</td></tr>
+									</tbody>
+								</table>
+							</div>
+						</div>
+						<div class="user-panel" id="tab-community" style="display:none;">
+							<p><strong>Nonprofits & Community:</strong> Nonprofits, artists, and community organizations.</p>
+							<div class="table-wrapper">
+								<table>
+									<thead><tr><th>Feature</th><th>What it does</th></tr></thead>
+									<tbody>
+										<tr><td><strong>Free community profile</strong></td><td>Show up on equal footing with nightlife.</td></tr>
+										<tr><td><strong>Event pins</strong></td><td>Promote fundraisers, meetups, and performances for free.</td></tr>
+										<tr><td><strong>Live Vibe Dashboard</strong></td><td>See the energy at your event in real time.</td></tr>
+										<tr><td><strong>Impact insights</strong></td><td>Anonymous stats that show your community reach.</td></tr>
+									</tbody>
+								</table>
+							</div>
 						</div>
 
 						<h3 style="margin-top: 3rem;">Release Schedule</h3>
@@ -141,7 +206,7 @@
 								<strong style="color:#ff0000;">(April 1, 2027 — Richmond Only)</strong>
 							</li>
 							<li>
-								<strong>Next Release:</strong> Community, event, and venue profiles plus event pins
+								<strong>Next Release:</strong> Community, event, and venue profiles, event pins, and the Live Vibe Dashboard
 								<strong style="color:#ff0000;">(Following the beta — Richmond Only)</strong>
 							</li>
 						</ul>
@@ -255,6 +320,15 @@
 			<script src="assets/js/breakpoints.min.js"></script>
 			<script src="assets/js/util.js"></script>
 			<script src="assets/js/main.js"></script>
+			<script>
+				$('.user-tab').on('click', function (e) {
+					e.preventDefault();
+					$('.user-tab').removeClass('primary');
+					$(this).addClass('primary');
+					$('.user-panel').hide();
+					$('#tab-' + $(this).data('tab')).show();
+				});
+			</script>
 
 	</body>
 </html>
